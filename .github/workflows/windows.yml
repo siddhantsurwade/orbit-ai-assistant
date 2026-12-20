@@ -1,0 +1,34 @@
+name: Windows verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          python -m venv .venv312
+          if ($LASTEXITCODE) { throw "Virtual environment creation failed" }
+          .\.venv312\Scripts\python.exe -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { throw "Dependency installation failed" }
+          .\.venv312\Scripts\python.exe -m pip check
+      - name: Test offline
+        run: .\.venv312\Scripts\python.exe -m pytest -q
+      - name: Build
+        run: .\build.ps1
+      - name: Smoke test the packaged app
+        run: |
+          $process = Start-Process .\dist\ORBIT\ORBIT.exe -ArgumentList '--smoke' -WindowStyle Hidden -PassThru
+          if (-not $process.WaitForExit(60000) -or $process.ExitCode -ne 0) { throw "Smoke test failed" }

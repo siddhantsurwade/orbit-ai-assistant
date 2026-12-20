@@ -1,0 +1,38 @@
+{
+  "timezone": "Asia/Kolkata",
+  "mode": "Pin anywhere",
+  "shortcut": "Ctrl+Alt+O",
+  "morning": "08:00",
+  "quiet_start": "22:00",
+  "quiet_end": "07:00",
+  "notifications": true,
+  "briefing": true,
+  "startup": false,
+  "cuda": false,
+  "spoken": false,
+  "handsfree": false,
+  "natural": true,
+  "extra_wake": false,
+  "microphone": "",
+  "follow_seconds": 12,
+  "pause_frames": 24,
+  "chat": false,
+  "voice_name": "female",
+  "voice_style": "Warm",
+  "ollama": false,
+  "notion": {
+    "source": "<data-source-id>",
+    "mapping": {
+      "title": "Title",
+      "due": "Due",
+      "status": "Status",
+      "priority": "Priority",
+      "project": "Project",
+      "estimate": "Estimate"
+    }
+  },
+  "google": {
+    "target": "<writable-calendar-id>",
+    "ids": ["<availability-calendar-id>"]
+  }
+}
